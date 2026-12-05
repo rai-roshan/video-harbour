@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Video Harbor",
+  "version": "0.1.0",
+  "description": "Find videos and queue downloads on your Mac.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0SCA0ZQK7rCHA/u1BKIVzyC1vJTABmSYa8vHRCS/IKXclsYWRmTrEDx6liWGMUxACsVo0ogygwGpN3ngtpeX22zSZOzauZCIeXPf6AOPGYjr+a/ucB2UkPNPcPwxVkX0XGmDK6kfYti71RF+ys5t34cncdUmrBMxf6yBU243EsclrbRTu8X7x1Fs8Q5lscZrh22GA3oyl/yTbooT74SG82/VIXJlOIC6bcLp3e5DUxJaKWlBS2lyyWeYN69OL6KEP/mgtJ4bbVplTUdNghNoCBZh0i5K7W5RbLPQnFD0yErq/MBDdZ6F7rNAbHFB2zDot3BIhFJDU/bQrIfbEJcsAQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webRequest",
+    "webNavigation",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "resolution.js",
+        "player.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

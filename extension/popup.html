@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Video Harbor</title>
+<style>
+:root { color-scheme: light dark; --surface: #fff; --text: #162c35; --muted: #45606a; --line: #cbd8dc; --accent: #075e64; --focus: #147987; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #172328; --text: #ecf6f7; --muted: #b5cbd1; --line: #40585f; --accent: #08727a; --focus: #7ce6ed; }
+}
+* { box-sizing: border-box; }
+body { font: 14px/1.4 system-ui; width: 360px; margin: 0; background: var(--surface); color: var(--text); }
+header { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; margin: 0; }
+main { max-height: 470px; overflow: auto; padding: 0 16px; }
+section { padding: 12px 0; }
+section + section { border-top: 1px solid var(--line); }
+strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+small, .status, #empty { color: var(--muted); overflow-wrap: anywhere; }
+small { display: block; margin: 4px 0 9px; }
+.actions { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; }
+button, select, summary { font: inherit; padding: 4px 9px; border-radius: 6px; }
+button, summary { cursor: pointer; }
+button { border: 1px solid var(--line); }
+.primary { color: white; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+[aria-disabled="true"] { cursor: wait; opacity: .75; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.status { margin: 7px 0 0; }
+.status:empty, #empty:empty { margin: 0; }
+.source-details pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 12px; user-select: text; }
+</style>
+</head>
+<body>
+<header><h1>Video Harbor</h1></header>
+<main><div id="items"></div><p id="empty" role="status"></p></main>
+<script src="formats.js"></script><script src="resolution.js"></script><script src="popup.js"></script>
+</body>
+</html>
